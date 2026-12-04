@@ -28,7 +28,7 @@ export const GRID_CONFIGS: Record<LabelFormat, GridConfig> = {
       mes: { x: 7.1856, y: 0.0, width: 4.81, height: 3.79 },
       ano: { x: 13.4853, y: 0.0, width: 8.6621, height: 3.79 },
       colaborador: { x: 28.6926, y: 0.0, width: 8.6629, height: 3.79 },
-      referencia: { x: 5.4608, y: 5.8075, width: 8.6621, height: 3.79 },
+      referencia: { x: 5.4608, y: 5.8075, width: 20, height: 3.79 },
     },
   },
   '3x9': {
@@ -55,7 +55,7 @@ export const GRID_CONFIGS: Record<LabelFormat, GridConfig> = {
       mes: { x: 8.6893, y: 0.0, width: 6.1132, height: 3.2957 },
       ano: { x: 17.3598, y: 0.0, width: 10.6931, height: 3.2832 },
       colaborador: { x: 36.322, y: 0.0, width: 9.26, height: 3.2832 },
-      referencia: { x: 3.567, y: 6.6401, width: 10.69, height: 3.324 },
+      referencia: { x: 6.567, y: 6.6401, width: 21, height: 3.324 },
     },
   },
 };
