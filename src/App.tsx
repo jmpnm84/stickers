@@ -113,7 +113,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen w-full bg-slate-200 print:bg-white">
+    <div className="min-h-screen w-full bg-[#e6e7e8] print:bg-white">
       <Toolbar
         language={language}
         onLanguageChange={setLanguage}
@@ -177,6 +177,11 @@ export default function App() {
       />
 
       <OfflineIndicator t={t} />
+
+      <div
+        aria-hidden="true"
+        className="no-print pointer-events-none fixed right-0 bottom-0 left-0 z-40 h-[3px] bg-[#a8c855]"
+      />
     </div>
   );
 }

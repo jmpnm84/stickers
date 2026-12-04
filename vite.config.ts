@@ -11,15 +11,20 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'prompt',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+        includeAssets: [
+          'icon.svg',
+          'apple-touch-icon.png',
+          'trigo-logo.png',
+          'trigo-logo-compact.png',
+        ],
         manifest: {
           id: '/',
           name: 'Etiquetas',
           short_name: 'Etiquetas',
           description:
             'Gerador e editor de folhas de etiquetas A4 (4x12 e 3x9) com preenchimento rápido e impressão calibrada.',
-          theme_color: '#1f6feb',
-          background_color: '#e2e8f0',
+          theme_color: '#004983',
+          background_color: '#e6e7e8',
           display: 'standalone',
           start_url: '/',
           scope: '/',

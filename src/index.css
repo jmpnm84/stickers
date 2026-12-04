@@ -5,16 +5,39 @@
   margin: 0;
 }
 
+:root {
+  --trigo-blue: #004983;
+  --trigo-blue-dark: #003a68;
+  --trigo-green: #a8c855;
+  --trigo-navy: #171a45;
+  --trigo-light-gray: #e6e7e8;
+  --trigo-medium-gray: #929496;
+  --trigo-dark-gray: #59595b;
+}
+
 @layer base {
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Helvetica Neue', Helvetica, 'Archivo', Arial, sans-serif;
+    color: var(--trigo-dark-gray);
     -webkit-text-size-adjust: 100%;
   }
+}
+
+.font-trigo-condensed {
+  font-family: 'Helvetica Neue', 'Barlow Condensed', Helvetica, Arial, sans-serif;
 }
 
 .font-mono-tabular {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;
+}
+
+.trigo-gradient-bar {
+  background: linear-gradient(90deg, #004983 0%, #a8c855 100%);
+}
+
+.trigo-gradient-navy {
+  background: linear-gradient(90deg, #171a45 0%, #004983 100%);
 }
 
 .a4-page {

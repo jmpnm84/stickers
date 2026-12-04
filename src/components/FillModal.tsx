@@ -175,7 +175,7 @@ export function FillModal({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-950/45 p-4 backdrop-blur-[2px]"
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-[#171a45]/45 p-4 backdrop-blur-[2px]"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -185,227 +185,239 @@ export function FillModal({
     >
       <form
         onSubmit={handleSubmit}
-        className="max-h-[90vh] w-full max-w-[700px] overflow-y-auto rounded-xl bg-white p-6 shadow-2xl"
+        className="max-h-[90vh] w-full max-w-[700px] overflow-y-auto rounded-xl bg-white shadow-2xl"
       >
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <h2
-            id="fill-dialog-title"
-            className="text-xl font-bold text-slate-900"
-          >
-            {t.formTitle}
-          </h2>
-          <span className="font-mono-tabular text-xs font-medium text-slate-500">
-            {grid.cols}×{grid.rows} · {t.selectedSummary}: {selectedLabels.size}/{totalLabels}
-          </span>
-        </div>
-
-        <div className="grid items-start gap-6 sm:grid-cols-[1fr_272px]">
-          <div>
-            <div className="mb-3 grid grid-cols-3 gap-3">
-              <div>
-                <label
-                  htmlFor="field-dia"
-                  className="mb-1.5 block text-sm font-semibold text-slate-800"
-                >
-                  {t.labelDay}
-                </label>
-                <input
-                  id="field-dia"
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={2}
-                  value={dia}
-                  onChange={(e) => setDia(e.target.value)}
-                  placeholder={t.placeholderDay}
-                  required
-                  className="w-full rounded-md border border-slate-300 px-2.5 py-2 text-base text-slate-900 focus:border-[#1f6feb] focus:outline-2 focus:outline-offset-1 focus:outline-[#1f6feb]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="field-mes"
-                  className="mb-1.5 block text-sm font-semibold text-slate-800"
-                >
-                  {t.labelMonth}
-                </label>
-                <input
-                  id="field-mes"
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={2}
-                  value={mes}
-                  onChange={(e) => setMes(e.target.value)}
-                  placeholder={t.placeholderMonth}
-                  required
-                  className="w-full rounded-md border border-slate-300 px-2.5 py-2 text-base text-slate-900 focus:border-[#1f6feb] focus:outline-2 focus:outline-offset-1 focus:outline-[#1f6feb]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="field-ano"
-                  className="mb-1.5 block text-sm font-semibold text-slate-800"
-                >
-                  {t.labelYear}
-                </label>
-                <input
-                  id="field-ano"
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={4}
-                  value={ano}
-                  onChange={(e) => setAno(e.target.value)}
-                  placeholder={t.placeholderYear}
-                  required
-                  className="w-full rounded-md border border-slate-300 px-2.5 py-2 text-base text-slate-900 focus:border-[#1f6feb] focus:outline-2 focus:outline-offset-1 focus:outline-[#1f6feb]"
-                />
-              </div>
-            </div>
-
-            <div className="mb-3">
-              <label
-                htmlFor="field-colaborador"
-                className="mb-1.5 block text-sm font-semibold text-slate-800"
-              >
-                {t.labelCollab}
-              </label>
-              <input
-                ref={colaboradorInputRef}
-                id="field-colaborador"
-                type="text"
-                value={colaborador}
-                onChange={(e) => setColaborador(e.target.value)}
-                placeholder={t.placeholderCollab}
-                required
-                className="w-full rounded-md border border-slate-300 px-2.5 py-2 text-base text-slate-900 focus:border-[#1f6feb] focus:outline-2 focus:outline-offset-1 focus:outline-[#1f6feb]"
-              />
-            </div>
-
+        <div className="trigo-gradient-bar h-1 w-full" aria-hidden="true" />
+        <div className="p-6">
+          <div className="mb-5 flex items-start justify-between gap-3">
             <div>
-              <label
-                htmlFor="field-referencia"
-                className="mb-1.5 block text-sm font-semibold text-slate-800"
+              <h2
+                id="fill-dialog-title"
+                className="text-xl leading-tight font-bold tracking-tight text-[#004983]"
               >
-                {t.labelRef}
-              </label>
-              <input
-                id="field-referencia"
-                type="text"
-                value={referencia}
-                onChange={(e) => setReferencia(e.target.value)}
-                placeholder={t.placeholderRef}
-                required
-                className="w-full rounded-md border border-slate-300 px-2.5 py-2 text-base text-slate-900 focus:border-[#1f6feb] focus:outline-2 focus:outline-offset-1 focus:outline-[#1f6feb]"
+                {t.formTitle}
+              </h2>
+              <div
+                aria-hidden="true"
+                className="mt-2 h-[3.5px] w-14 bg-[#a8c855]"
               />
             </div>
+            <span className="font-mono-tabular mt-1 text-xs font-medium text-[#59595b]">
+              {grid.cols}×{grid.rows} · {t.selectedSummary}:{' '}
+              <strong className="font-semibold text-[#004983]">
+                {selectedLabels.size}/{totalLabels}
+              </strong>
+            </span>
           </div>
 
-          <div className="flex flex-col rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <div className="mb-3 grid grid-cols-2 gap-2.5">
-              <div>
-                <label
-                  htmlFor="field-quantity"
-                  className="mb-1 block text-xs font-semibold text-slate-800 whitespace-nowrap"
-                >
-                  {t.labelQuantity}
-                </label>
-                <input
-                  id="field-quantity"
-                  type="number"
-                  min={1}
-                  max={totalLabels - startPos + 1}
-                  value={quantity === 0 ? '' : quantity}
-                  onChange={(e) => handleQuantityChange(e.target.value)}
-                  required
-                  className="font-mono-tabular w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:border-[#1f6feb] focus:outline-2 focus:outline-offset-1 focus:outline-[#1f6feb]"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="field-start-pos"
-                  className="mb-1 block text-xs font-semibold text-slate-800 whitespace-nowrap"
-                >
-                  {t.labelStartAt}
-                </label>
-                <input
-                  id="field-start-pos"
-                  type="number"
-                  min={1}
-                  max={totalLabels}
-                  value={startPos}
-                  onChange={(e) => handleStartPosChange(e.target.value)}
-                  required
-                  className="font-mono-tabular w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-900 focus:border-[#1f6feb] focus:outline-2 focus:outline-offset-1 focus:outline-[#1f6feb]"
-                />
-              </div>
-            </div>
-
-            <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-700">
-                {grid.cols} × {grid.rows}
-              </span>
-              <button
-                type="button"
-                onClick={handleSelectAll}
-                className="text-xs font-semibold text-[#1f6feb] hover:underline cursor-pointer whitespace-nowrap"
-              >
-                {t.selectAll} ({totalLabels})
-              </button>
-            </div>
-
-            <div
-              className="grid gap-1"
-              style={{
-                gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))`,
-              }}
-            >
-              {Array.from({ length: totalLabels }, (_, idx) => {
-                const isSelected = selectedLabels.has(idx);
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => handleToggleCell(idx)}
-                    aria-pressed={isSelected}
-                    className={`font-mono-tabular flex h-5 items-center justify-center rounded-[3px] text-[10px] font-medium transition-colors cursor-pointer ${
-                      isSelected
-                        ? 'bg-[#1f6feb] text-white'
-                        : 'border border-slate-200 bg-white text-slate-400 hover:border-slate-300 hover:text-slate-600'
-                    }`}
+          <div className="grid items-start gap-6 sm:grid-cols-[1fr_272px]">
+            <div>
+              <div className="mb-3 grid grid-cols-3 gap-3">
+                <div>
+                  <label
+                    htmlFor="field-dia"
+                    className="mb-1.5 block text-sm font-semibold text-[#59595b]"
                   >
-                    {idx + 1}
-                  </button>
-                );
-              })}
+                    {t.labelDay}
+                  </label>
+                  <input
+                    id="field-dia"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={2}
+                    value={dia}
+                    onChange={(e) => setDia(e.target.value)}
+                    placeholder={t.placeholderDay}
+                    required
+                    className="w-full rounded-md border border-[#929496]/50 px-2.5 py-2 text-base text-[#171a45] focus:border-[#004983] focus:outline-2 focus:outline-offset-1 focus:outline-[#004983]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="field-mes"
+                    className="mb-1.5 block text-sm font-semibold text-[#59595b]"
+                  >
+                    {t.labelMonth}
+                  </label>
+                  <input
+                    id="field-mes"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={2}
+                    value={mes}
+                    onChange={(e) => setMes(e.target.value)}
+                    placeholder={t.placeholderMonth}
+                    required
+                    className="w-full rounded-md border border-[#929496]/50 px-2.5 py-2 text-base text-[#171a45] focus:border-[#004983] focus:outline-2 focus:outline-offset-1 focus:outline-[#004983]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="field-ano"
+                    className="mb-1.5 block text-sm font-semibold text-[#59595b]"
+                  >
+                    {t.labelYear}
+                  </label>
+                  <input
+                    id="field-ano"
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={4}
+                    value={ano}
+                    onChange={(e) => setAno(e.target.value)}
+                    placeholder={t.placeholderYear}
+                    required
+                    className="w-full rounded-md border border-[#929496]/50 px-2.5 py-2 text-base text-[#171a45] focus:border-[#004983] focus:outline-2 focus:outline-offset-1 focus:outline-[#004983]"
+                  />
+                </div>
+              </div>
+
+              <div className="mb-3">
+                <label
+                  htmlFor="field-colaborador"
+                  className="mb-1.5 block text-sm font-semibold text-[#59595b]"
+                >
+                  {t.labelCollab}
+                </label>
+                <input
+                  ref={colaboradorInputRef}
+                  id="field-colaborador"
+                  type="text"
+                  value={colaborador}
+                  onChange={(e) => setColaborador(e.target.value)}
+                  placeholder={t.placeholderCollab}
+                  required
+                  className="w-full rounded-md border border-[#929496]/50 px-2.5 py-2 text-base text-[#171a45] focus:border-[#004983] focus:outline-2 focus:outline-offset-1 focus:outline-[#004983]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="field-referencia"
+                  className="mb-1.5 block text-sm font-semibold text-[#59595b]"
+                >
+                  {t.labelRef}
+                </label>
+                <input
+                  id="field-referencia"
+                  type="text"
+                  value={referencia}
+                  onChange={(e) => setReferencia(e.target.value)}
+                  placeholder={t.placeholderRef}
+                  required
+                  className="w-full rounded-md border border-[#929496]/50 px-2.5 py-2 text-base text-[#171a45] focus:border-[#004983] focus:outline-2 focus:outline-offset-1 focus:outline-[#004983]"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col rounded-lg border border-[#929496]/30 bg-[#e6e7e8]/65 p-3">
+              <div className="mb-3 grid grid-cols-2 gap-2.5">
+                <div>
+                  <label
+                    htmlFor="field-quantity"
+                    className="mb-1 block text-xs font-semibold whitespace-nowrap text-[#59595b]"
+                  >
+                    {t.labelQuantity}
+                  </label>
+                  <input
+                    id="field-quantity"
+                    type="number"
+                    min={1}
+                    max={totalLabels - startPos + 1}
+                    value={quantity === 0 ? '' : quantity}
+                    onChange={(e) => handleQuantityChange(e.target.value)}
+                    required
+                    className="font-mono-tabular w-full rounded-md border border-[#929496]/50 bg-white px-2.5 py-1.5 text-sm text-[#171a45] focus:border-[#004983] focus:outline-2 focus:outline-offset-1 focus:outline-[#004983]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="field-start-pos"
+                    className="mb-1 block text-xs font-semibold whitespace-nowrap text-[#59595b]"
+                  >
+                    {t.labelStartAt}
+                  </label>
+                  <input
+                    id="field-start-pos"
+                    type="number"
+                    min={1}
+                    max={totalLabels}
+                    value={startPos}
+                    onChange={(e) => handleStartPosChange(e.target.value)}
+                    required
+                    className="font-mono-tabular w-full rounded-md border border-[#929496]/50 bg-white px-2.5 py-1.5 text-sm text-[#171a45] focus:border-[#004983] focus:outline-2 focus:outline-offset-1 focus:outline-[#004983]"
+                  />
+                </div>
+              </div>
+
+              <div className="mb-2 flex items-center justify-between">
+                <span className="text-xs font-bold text-[#004983]">
+                  {grid.cols} × {grid.rows}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleSelectAll}
+                  className="cursor-pointer text-xs font-semibold whitespace-nowrap text-[#004983] hover:underline"
+                >
+                  {t.selectAll} ({totalLabels})
+                </button>
+              </div>
+
+              <div
+                className="grid gap-1"
+                style={{
+                  gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))`,
+                }}
+              >
+                {Array.from({ length: totalLabels }, (_, idx) => {
+                  const isSelected = selectedLabels.has(idx);
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => handleToggleCell(idx)}
+                      aria-pressed={isSelected}
+                      className={`font-mono-tabular flex h-5 cursor-pointer items-center justify-center rounded-[3px] text-[10px] font-medium transition-colors ${
+                        isSelected
+                          ? 'bg-[#004983] text-white'
+                          : 'border border-[#929496]/35 bg-white text-[#929496] hover:border-[#004983]/50 hover:text-[#004983]'
+                      }`}
+                    >
+                      {idx + 1}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="mt-5 flex items-center justify-between gap-2 border-t border-slate-200 pt-4">
-          <button
-            type="button"
-            onClick={handleClearFields}
-            className="rounded-md px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 cursor-pointer whitespace-nowrap"
-          >
-            {t.clear}
-          </button>
-
-          <div className="flex items-center gap-2">
+          <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#e6e7e8] pt-4">
             <button
               type="button"
-              onClick={onClose}
-              className="rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 cursor-pointer whitespace-nowrap"
+              onClick={handleClearFields}
+              className="cursor-pointer rounded-md px-3 py-2 text-sm font-medium whitespace-nowrap text-[#59595b] transition-colors hover:bg-[#e6e7e8]/70 hover:text-[#004983]"
             >
-              {t.cancel}
+              {t.clear}
             </button>
-            <button
-              type="submit"
-              className="rounded-md bg-[#1f6feb] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1a5fd0] cursor-pointer whitespace-nowrap"
-            >
-              {t.apply}
-            </button>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onClose}
+                className="cursor-pointer rounded-md border border-[#929496]/45 bg-white px-4 py-2 text-sm font-medium whitespace-nowrap text-[#59595b] transition-colors hover:border-[#004983]/40 hover:bg-[#e6e7e8]/60 hover:text-[#004983]"
+              >
+                {t.cancel}
+              </button>
+              <button
+                type="submit"
+                className="cursor-pointer rounded-md bg-[#004983] px-4 py-2 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-[#003a68]"
+              >
+                {t.apply}
+              </button>
+            </div>
           </div>
         </div>
       </form>
